@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto Global - HealthSecure Quality Suite</title>
+    <style>
+        /* --- ESTILOS GENERALES (CSS) --- */
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e40af;
+            --secondary: #f3f4f6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: var(--text-dark);
+        }
+
+        /* Header */
+        header {
+            background-color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+        }
+
+        header p {
+            margin: 0;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* Navegación */
+        .nav-container {
+            max-width: 1000px;
+            margin: 2rem auto 1rem;
+            padding: 0 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 1rem;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn.active {
+            border-left: 5px solid var(--primary);
+            background: white;
+        }
+
+        .nav-btn small {
+            display: block;
+            color: var(--text-light);
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+        }
+
+        .nav-btn span {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Contenido Principal */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem 3rem;
+        }
+
+        .section {
+            display: none; /* Oculto por defecto */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Tarjetas (Cards) */
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 {
+            margin-top: 0;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Elementos UI */
+        button.action-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        button.action-btn:hover {
+            background-color: var(--primary-dark);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            box-sizing: border-box; /* Importante para el padding */
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        /* Código */
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.85rem;
+            max-height: 300px;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 0.75rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f9fafb;
+            color: var(--text-light);
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .badge-high { background: #fee2e2; color: #991b1b; }
+        .badge-med { background: #fef3c7; color: #92400e; }
+        .badge-low { background: #d1fae5; color: #065f46; }
+        .badge-open { color: var(--primary); font-weight: bold; }
+        .badge-closed { color: var(--text-light); }
+
+        .btn-small {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            text-decoration: underline;
+            font-size: 0.85rem;
+        }
+
+        /* Resultados */
+        .result-box {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            color: #0369a1;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-top: 1rem;
+        }
+        
+        .result-box.danger {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+        
+        .checkbox-group label:hover {
+            background-color: #f9fafb;
+        }
+        
+        input[type="checkbox"] {
+            width: auto;
+            margin: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>HealthSecure Quality Suite</h1>
+            <p>Proyecto de Evaluación Global - Simulación de Ingeniería de Software</p>
+        </div>
+        <div style="text-align: right;">
+            <span style="background: #e0e7ff; color: #3730a3; padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">Versión 1.0</span>
+        </div>
+    </header>
+
+    <div class="nav-container">
+        <button class="nav-btn active" onclick="showUnit(1)" id="btn-u1">
+            <div>
+                <small>UNIDAD I</small>
+                <span>Métricas</span>
+            </div>
+        </button>
+        <button class="nav-btn" onclick="showUnit(2)" id="btn-u2">
+            <div>
+                <small>UNIDAD II</small>
+                <span>Costos y Defectos</span>
+            </div>
+        </button>
+        <button class="nav-btn" onclick="showUnit(3)" id="btn-u3">
+            <div>
+                <small>UNIDAD III</small>
+                <span>Modelos y Herramientas</span>
+            </div>
+        </button>
+    </div>
+
+    <main>
+        <!-- ================= UNIDAD 1: MÉTRICAS ================= -->
+        <section id="unit1" class="section active">
+            <div class="card" style="background: #eff6ff; border: 1px solid #dbeafe;">
+                <h3 style="border:none; margin:0; color: #1e40af;">Contexto del Proyecto</h3>
+                <p style="margin-top:0.5rem; font-size: 0.9rem;">
+                    Sistema: <strong>HealthSecure Core</strong> (Módulo de Triaje Médico).<br>
+                    Enfoque de Calidad: <strong>Producto (ISO 25010)</strong>, priorizando Seguridad y Fiabilidad.
+                </p>
+            </div>
+
+            <div class="grid">
+                <!-- Columna Código -->
+                <div class="card">
+                    <h3>Código Fuente (Módulo de Riesgo)</h3>
+                    <pre id="codeBlock">
+def evaluar_riesgo_paciente(paciente, historial):
+    riesgo = 0
+    # Inicio del análisis complejo
+    if paciente.edad > 60:
+        riesgo += 10
+        if historial.tiene_diabetes:
+            riesgo += 5
+            if historial.glucosa > 180:
+                riesgo += 5  # Riesgo Alto
+        elif historial.hipertension:
+            riesgo += 3
+    
+    if paciente.peso > 100:
+        riesgo += 2
+        if not paciente.hace_ejercicio:
+            riesgo += 3
+    
+    # Lógica de medicación
+    for med in historial.medicamentos:
+        if med.tipo == "ACE_INHIBITOR":
+            if paciente.presion < 90:
+                return "ALERTA_CRITICA"
+    
+    return riesgo
+                    </pre>
+                    <button class="action-btn" onclick="analizarCodigo()">Ejecutar Análisis Estático</button>
+                </div>
+
+                <!-- Columna Resultados -->
+                <div class="card">
+                    <h3>Resultados de Métricas</h3>
+                    <div id="metricas-placeholder" style="text-align: center; color: #9ca3af; padding: 2rem;">
+                        Ejecuta el análisis para ver los datos.
+                    </div>
+                    
+                    <div id="metricas-result" style="display: none;">
+                        <table style="margin-bottom: 1rem;">
+                            <tr>
+                                <td>Líneas de Código (LOC):</td>
+                                <td style="font-weight: bold;" id="res-loc">0</td>
+                            </tr>
+                            <tr>
+                                <td>Complejidad Ciclomática:</td>
+                                <td style="font-weight: bold;" id="res-cc">0</td>
+                            </tr>
+                            <tr>
+                                <td>Densidad de Defectos (Est.):</td>
+                                <td style="font-weight: bold;" id="res-dens">0</td>
+                            </tr>
+                        </table>
+                        
+                        <div id="res-eval" class="result-box">
+                            <!-- El texto de evaluación irá aquí -->
+                        </div>
+                        <p style="font-size: 0.8rem; color: #6b7280; margin-top: 10px;">
+                            * Interpretación: Una complejidad > 5 aumenta el riesgo de bugs en un 40%.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= UNIDAD 2: COSTOS Y DEFECTOS ================= -->
+        <section id="unit2" class="section">
+            <div class="grid">
+                <!-- Calculadora COQ -->
+                <div class="card">
+                    <h3>Análisis COQ (Costo de Calidad)</h3>
+                    <label>Costo de Prevención (Tests/Revisiones) $:</label>
+                    <input type="number" id="costo-prev" value="500" oninput="calcularROI()">
+                    
+                    <label>Costo de Falla (Multas/Pérdidas) $:</label>
+                    <input type="number" id="costo-falla" value="15000" oninput="calcularROI()">
+                    
+                    <div class="result-box" style="background: #ecfdf5; border-color: #a7f3d0; color: #065f46;">
+                        <p style="margin: 0;">Ahorro Neto: <strong id="val-ahorro">$14500</strong></p>
+                        <p style="margin: 5px 0 0 0; font-size: 1.2rem; font-weight: bold;">ROI de Calidad: <span id="val-roi">2900</span>%</p>
+                    </div>
+                </div>
+
+                <!-- Políticas -->
+                <div class="card">
+                    <h3>Políticas y Ética (IEEE)</h3>
+                    <ul style="padding-left: 20px; font-size: 0.9rem; line-height: 1.5;">
+                        <li><strong>Confidencialidad:</strong> Datos encriptados con AES-256 según estándar IEEE 7.8.</li>
+                        <li><strong>No Maleficencia:</strong> Algoritmos auditables para evitar sesgos en el triaje médico.</li>
+                        <li><strong>Responsabilidad:</strong> Reporte inmediato de vulnerabilidades (Zero-Day exploits).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bitácora de Bugs -->
+            <div class="card">
+                <h3>Bitácora de Defectos (Jira Simulado)</h3>
+                <table id="tabla-bugs">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Descripción</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Se llena con JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ================= UNIDAD 3: MODELOS Y HERRAMIENTAS ================= -->
+        <section id="unit3" class="section">
+            <div class="grid">
+                <!-- Configuración -->
+                <div class="card">
+                    <h3>Configuración del Plan</h3>
+                    
+                    <label>Modelo de Calidad:</label>
+                    <select id="modelo-select">
+                        <option value="ISO25010">ISO/IEC 25010 (Calidad del Producto)</option>
+                        <option value="CMMI">CMMI-DEV Nivel 3 (Calidad del Proceso)</option>
+                        <option value="TMMi">TMMi (Madurez de Pruebas)</option>
+                    </select>
+
+                    <label style="margin-top: 1rem;">Herramientas (Seleccionar mín. 3):</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" id="tool-sonar"> <strong>SonarQube:</strong> Análisis Estático</label>
+                        <label><input type="checkbox" id="tool-selenium"> <strong>Selenium:</strong> Pruebas E2E</label>
+                        <label><input type="checkbox" id="tool-jenkins"> <strong>Jenkins:</strong> CI/CD Pipeline</label>
+                        <label><input type="checkbox" id="tool-jira"> <strong>Jira:</strong> Gestión de Defectos</label>
+                    </div>
+
+                    <button class="action-btn" style="margin-top: 1rem; background-color: var(--success);" onclick="generarPlan()">Generar Propuesta de Gestión</button>
+                </div>
+
+                <!-- Vista Previa Reporte -->
+                <div class="card">
+                    <h3>Vista Previa del Reporte</h3>
+                    <div id="reporte-placeholder" style="text-align: center; color: #9ca3af; padding: 2rem;">
+                        Configura y genera el plan para ver el resultado.
+                    </div>
+                    <div id="reporte-final" style="display: none; font-size: 0.9rem; line-height: 1.6;">
+                        <!-- Contenido generado por JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // --- LÓGICA DE NAVEGACIÓN ---
+        function showUnit(unitNum) {
+            // Ocultar todas las secciones
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+
+            // Mostrar la seleccionada
+            document.getElementById('unit' + unitNum).classList.add('active');
+            document.getElementById('btn-u' + unitNum).classList.add('active');
+        }
+
+        // --- UNIDAD 1: MÉTRICAS ---
+        function analizarCodigo() {
+            const codigo = document.getElementById('codeBlock').innerText;
+            const lineas = codigo.split('\n').filter(l => l.trim() !== '').length;
+            
+            // Cálculo simple de complejidad: cuenta ifs, for, while, elif
+            const matches = (codigo.match(/\b(if|elif|for|while)\b/g) || []).length;
+            const complejidad = matches + 1;
+            const densidad = (complejidad / lineas).toFixed(2);
+
+            // Actualizar UI
+            document.getElementById('res-loc').innerText = lineas;
+            document.getElementById('res-cc').innerText = complejidad;
+            document.getElementById('res-dens').innerText = densidad;
+
+            const evalBox = document.getElementById('res-eval');
+            if (complejidad > 5) {
+                evalBox.innerHTML = "<strong>⚠️ RIESGO ALTO DETECTADO</strong><br>La complejidad excede el umbral recomendado (5). Se requiere refactorización para mejorar mantenibilidad.";
+                evalBox.className = "result-box danger";
+                document.getElementById('res-cc').style.color = "red";
+            } else {
+                evalBox.innerHTML = "<strong>✅ COMPLEJIDAD ACEPTABLE</strong><br>El código cumple con los estándares básicos.";
+                evalBox.className = "result-box";
+                document.getElementById('res-cc').style.color = "green";
+            }
+
+            document.getElementById('metricas-placeholder').style.display = 'none';
+            document.getElementById('metricas-result').style.display = 'block';
+        }
+
+        // --- UNIDAD 2: COSTOS Y DEFECTOS ---
+        
+        // Estado inicial de bugs
+        let bugs = [
+            { id: 1, desc: "Fallo en encriptación de contraseña", prio: "Alta", estado: "Abierto" },
+            { id: 2, desc: "Botón 'Guardar' no responde en móvil", prio: "Media", estado: "Abierto" },
+            { id: 3, desc: "Error ortográfico en Login", prio: "Baja", estado: "Cerrado" }
+        ];
+
+        function renderBugs() {
+            const tbody = document.querySelector('#tabla-bugs tbody');
+            tbody.innerHTML = '';
+            
+            bugs.forEach(bug => {
+                let badgeClass = bug.prio === 'Alta' ? 'badge-high' : (bug.prio === 'Media' ? 'badge-med' : 'badge-low');
+                let estadoClass = bug.estado === 'Abierto' ? 'badge-open' : 'badge-closed';
+                
+                let actionHtml = bug.estado === 'Abierto' 
+                    ? `<button class="btn-small" onclick="resolverBug(${bug.id})">Corregir</button>` 
+                    : '<span style="color:#aaa;">✔</span>';
+
+                let row = `
+                    <tr>
+                        <td style="font-family:monospace; color: #666;">BUG-00${bug.id}</td>
+                        <td>${bug.desc}</td>
+                        <td><span class="badge ${badgeClass}">${bug.prio}</span></td>
+                        <td><span class="${estadoClass}">${bug.estado}</span></td>
+                        <td>${actionHtml}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        function resolverBug(id) {
+            const bug = bugs.find(b => b.id === id);
+            if(bug) bug.estado = "Cerrado";
+            renderBugs();
+        }
+
+        function calcularROI() {
+            const prev = parseFloat(document.getElementById('costo-prev').value) || 0;
+            const falla = parseFloat(document.getElementById('costo-falla').value) || 0;
+            
+            const ahorro = falla - prev;
+            let roi = 0;
+            if (prev > 0) {
+                roi = ((ahorro / prev) * 100).toFixed(0);
+            }
+
+            document.getElementById('val-ahorro').innerText = '$' + ahorro;
+            document.getElementById('val-roi').innerText = roi;
+        }
+
+        // Renderizar bugs al inicio
+        renderBugs();
+
+        // --- UNIDAD 3: MODELOS Y HERRAMIENTAS ---
+        function generarPlan() {
+            const modelo = document.getElementById('modelo-select').value;
+            const tools = [];
+            if(document.getElementById('tool-sonar').checked) tools.push("SonarQube");
+            if(document.getElementById('tool-selenium').checked) tools.push("Selenium");
+            if(document.getElementById('tool-jenkins').checked) tools.push("Jenkins");
+            if(document.getElementById('tool-jira').checked) tools.push("Jira");
+
+            let modeloTexto = "";
+            if (modelo === "ISO25010") modeloTexto = "Se implementará <strong>ISO 25010</strong> para asegurar las características de 'Seguridad' y 'Fiabilidad', críticas en el entorno médico.";
+            else if (modelo === "CMMI") modeloTexto = "Se implementará <strong>CMMI Nivel 3</strong> para estandarizar los procesos de desarrollo organizacional.";
+            else modeloTexto = "Se implementará <strong>TMMi</strong> para elevar la madurez de las pruebas de software.";
+
+            let html = `
+                <div style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+                    <h4 style="margin:0 0 5px 0;">1. Justificación del Modelo</h4>
+                    <p style="margin:0; color:#4b5563;">${modeloTexto}</p>
+                </div>
+                <div style="border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 10px;">
+                    <h4 style="margin:0 0 5px 0;">2. Actividades de Gestión</h4>
+                    <ul style="margin:5px 0; padding-left:20px; color:#4b5563;">
+                        <li>Semana 1: Revisión por pares del Código de Ética.</li>
+                        <li>Semana 3: Integración de análisis estático.</li>
+                        <li>Semana 6: Pruebas UAT con usuarios finales.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="margin:0 0 5px 0;">3. Stack Tecnológico</h4>
+                    <p style="margin:0; color:#4b5563;">
+                        ${tools.length > 0 ? "Herramientas seleccionadas: <strong>" + tools.join(", ") + "</strong>." : "<em>No se han seleccionado herramientas.</em>"}
+                        ${tools.includes("SonarQube") ? " SonarQube permitirá reducir la deuda técnica detectada en la Unidad 1." : ""}
+                    </p>
+                </div>
+            `;
+
+            document.getElementById('reporte-placeholder').style.display = 'none';
+            const reporteFinal = document.getElementById('reporte-final');
+            reporteFinal.innerHTML = html;
+            reporteFinal.style.display = 'block';
+        }
+
+    </script>
+</body>
+</html>
